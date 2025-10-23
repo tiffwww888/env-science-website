@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Environmental Science Research</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#4D7C0F', // Natural green
+                        secondary: '#0EA5E9', // Fresh blue
+                        accent: '#F59E0B', // Vibrant orange
+                        neutral: '#F3F4F6', // Light gray background
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .transition-custom {
+                transition: all 0.3s ease;
+            }
+        }
+    </style>
+</head>
+
+<body class="font-inter bg-white text-gray-800">
+    <!-- Navigation Bar -->
+    <header id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-sm shadow-sm">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="flex items-center space-x-2">
+                <i class="fa fa-leaf text-primary text-2xl"></i>
+                <span class="text-xl font-bold text-primary">EnvScience Research</span>
+            </a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8">
+                <a href="#home" class="font-medium hover:text-primary transition-custom">Home</a>
+                <a href="#research" class="font-medium hover:text-primary transition-custom">Research</a>
+                <a href="#gallery" class="font-medium hover:text-primary transition-custom">Gallery</a>
+                <a href="#survey" class="font-medium hover:text-primary transition-custom">Survey</a>
+                <a href="#activities" class="font-medium hover:text-primary transition-custom">Activities</a>
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <button id="menuBtn" class="md:hidden text-gray-700 focus:outline-none">
+                <i class="fa fa-bars text-xl"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Navigation Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white shadow-md">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+                <a href="#home" class="font-medium hover:text-primary transition-custom py-2">Home</a>
+                <a href="#research" class="font-medium hover:text-primary transition-custom py-2">Research</a>
+                <a href="#gallery" class="font-medium hover:text-primary transition-custom py-2">Gallery</a>
+                <a href="#survey" class="font-medium hover:text-primary transition-custom py-2">Survey</a>
+                <a href="#activities" class="font-medium hover:text-primary transition-custom py-2">Activities</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-24 md:pt-0 min-h-screen flex items-center relative overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <img src="https://picsum.photos/id/1015/1920/1080" alt="Natural Environment" class="w-full h-full object-cover opacity-20">
+        </div>
+        <div class="container mx-auto px-4 py-16 md:py-24 relative z-10">
+            <div class="max-w-3xl">
+                <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold leading-tight text-gray-800 mb-6 text-shadow">
+                    Exploring Environmental Science<br>Protecting Natural Ecosystems
+                </h1>
+                <p class="text-[clamp(1rem,2vw,1.25rem)] text-gray-700 mb-8 max-w-2xl">
+                    Dedicated to environmental science research and outreach, sharing the latest research findings, field expedition photos, public participation surveys, and environmental activity information.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#research" class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-medium transition-custom shadow-md hover:shadow-lg">
+                        Browse Research
+                    </a>
+                    <a href="#survey" class="bg-white hover:bg-gray-50 text-primary border border-primary px-6 py-3 rounded-lg font-medium transition-custom shadow-sm hover:shadow-md">
+                        Take Survey
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave Decoration -->
+        <div class="absolute bottom-0 left-0 w-full overflow-hidden">
+            <svg preserveAspectRatio="none" width="100%" height="50" viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.11,165.07,111.28,321.39,56.44Z" fill="#F3F4F6"></path>
+            </svg>
+        </div>
+    </section>
+
+    <!-- Research Materials Section -->
+    <section id="research" class="py-16 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 mb-4">Research Materials</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Sharing the latest environmental science research findings, reports, and literature to promote academic exchange and knowledge popularization</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Research Card 1 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-custom overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/1043/600/400" alt="Climate Change Research" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">Climate Change</span>
+                            <span class="ml-auto text-gray-500 text-sm">May 12, 2023</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Global Climate Change Impact Assessment</h3>
+                        <p class="text-gray-600 mb-4">Analyzing global climate change trends over the past 50 years and their potential impacts on ecosystems, agricultural production, and human health.</p>
+                        <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+                            Download Material <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Research Card 2 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-custom overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/1025/600/400" alt="Biodiversity Research" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">Biodiversity</span>
+                            <span class="ml-auto text-gray-500 text-sm">March 28, 2023</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Regional Biodiversity Conservation Strategies</h3>
+                        <p class="text-gray-600 mb-4">Exploring the current status of biodiversity in specific regions, the threats faced, and effective conservation strategies and management measures.</p>
+                        <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+                            Download Material <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Research Card 3 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-custom overflow-hidden">
+                    <div class="h-48 overflow-hidden">
+                        <img src="https://picsum.photos/id/1048/600/400" alt="Water Resources Research" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-primary/10 text-primary text-sm px-3 py-1 rounded-full">Water Resources</span>
+                            <span class="ml-auto text-gray-500 text-sm">January 15, 2023</span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Sustainable Urban Water Resource Management</h3>
+                        <p class="text-gray-600 mb-4">Research on urban water resource circulation systems, pollution control technologies, and innovative methods for sustainable utilization with case studies.</p>
+                        <a href="#" class="inline-flex items-center text-primary font-medium hover:underline">
+                            Download Material <i class="fa fa-arrow-right ml-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <a href="#" class="inline-flex items-center bg-white hover:bg-gray-50 text-primary border border-primary px-6 py-3 rounded-lg font-medium transition-custom shadow-sm hover:shadow-md">
+                    View More Materials <i class="fa fa-angle-right ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 mb-4">Research Gallery</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Capturing precious moments from environmental science research field trips, experiments, and natural ecological landscapes</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                <div class="gallery-item overflow-hidden rounded-lg shadow-sm hover:shadow-md transition-custom">
+                    <img src="https://picsum.photos/id/10/600/600" alt="Research Image 1" class="w-full h-64 object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-sm hover:shadow-md transition-custom">
+                    <img src="https://picsum.photos/id/11/600/600" alt="Research Image 2" class="w-full h-64 object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-sm hover:shadow-md transition-custom">
+                    <img src="https://picsum.photos/id/12/600/600" alt="Research Image 3" class="w-full h-64 object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-sm hover:shadow-md transition-custom">
+                    <img src="https://picsum.photos/id/13/600/600" alt="Research Image 4" class="w-full h-64 object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-sm hover:shadow-md transition-custom">
+                    <img src="https://picsum.photos/id/14/600/600" alt="Research Image 5" class="w-full h-64 object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-sm hover:shadow-md transition-custom">
+                    <img src="https://picsum.photos/id/15/600/600" alt="Research Image 6" class="w-full h-64 object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-sm hover:shadow-md transition-custom">
+                    <img src="https://picsum.photos/id/16/600/600" alt="Research Image 7" class="w-full h-64 object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+                <div class="gallery-item overflow-hidden rounded-lg shadow-sm hover:shadow-md transition-custom">
+                    <img src="https://picsum.photos/id/17/600/600" alt="Research Image 8" class="w-full h-64 object-cover hover:scale-110 transition-transform duration-500">
+                </div>
+            </div>
+            
+            <div class="text-center mt-10">
+                <button id="viewGalleryBtn" class="inline-flex items-center bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-medium transition-custom shadow-md hover:shadow-lg">
+                    View Full Gallery <i class="fa fa-images ml-2"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Data Visualization Section -->
+    <section class="py-16 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 mb-4">Environmental Data Analysis</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Understanding environmental trends and research findings through data visualization</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-semibold mb-4">Air Quality Trends Over the Past Decade</h3>
+                    <div class="h-80">
+                        <canvas id="airQualityChart"></canvas>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl shadow-md">
+                    <h3 class="text-xl font-semibold mb-4">Regional Biodiversity Index Distribution</h3>
+                    <div class="h-80">
+                        <canvas id="biodiversityChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Survey Section -->
+    <section id="survey" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 mb-4">Environmental Perception Survey</h2>
+                    <p class="text-gray-600 max-w-2xl mx-auto">Participate in our survey to help us understand public awareness and attitudes towards environmental issues</p>
+                </div>
+                
+                <div class="bg-neutral rounded-2xl p-6 md:p-8 shadow-md">
+                    <form id="surveyForm" class="space-y-6">
+                        <div>
+                            <label class="block text-lg font-medium text-gray-800 mb-2">1. What do you consider the most pressing environmental issue?</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="radio" name="envIssue" value="climate" class="w-4 h-4 text-primary">
+                                    <span class="ml-2">Climate change</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="envIssue" value="pollution" class="w-4 h-4 text-primary">
+                                    <span class="ml-2">Environmental pollution</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="envIssue" value="biodiversity" class="w-4 h-4 text-primary">
+                                    <span class="ml-2">Loss of biodiversity</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="envIssue" value="resources" class="w-4 h-4 text-primary">
+                                    <span class="ml-2">Resource depletion</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="envIssue" value="other" class="w-4 h-4 text-primary">
+                                    <span class="ml-2">Other</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-lg font-medium text-gray-800 mb-2">2. Do you take environmental protection measures (such as waste sorting, saving water/electricity)?</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="radio" name="ecoActions" value="always" class="w-4 h-4 text-primary">
+                                    <span class="ml-2">Always</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="ecoActions" value="sometimes" class="w-4 h-4 text-primary">
+                                    <span class="ml-2">Sometimes</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="ecoActions" value="rarely" class="w-4 h-4 text-primary">
+                                    <span class="ml-2">Rarely</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="ecoActions" value="never" class="w-4 h-4 text-primary">
+                                    <span class="ml-2">Never</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-lg font-medium text-gray-800 mb-2">3. How much impact do you think individual actions have on improving the environment?</label>
+                            <select name="personalImpact" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                                <option value="">Please select</option>
+                                <option value="great">Very significant</option>
+                                <option value="some">Moderate impact</option>
+                                <option value="little">Minor impact</option>
+                                <option value="none">Almost no impact</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-lg font-medium text-gray-800 mb-2">4. Do you have any suggestions or questions about environmental science research?</label>
+                            <textarea name="suggestions" rows="4" class="w-full p-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary" placeholder="Please enter your suggestions or questions..."></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-lg font-medium text-gray-800 mb-2">5. Would you be willing to participate in our offline environmental activities?</label>
+                            <div class="space-y-2">
+                                <label class="flex items-center">
+                                    <input type="radio" name="joinActivity" value="yes" class="w-4 h-4 text-primary">
+                                    <span class="ml-2">Yes</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="joinActivity" value="maybe" class="w-4 h-4 text-primary">
+                                    <span class="ml-2">Depends on the situation</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="radio" name="joinActivity" value="no" class="w-4 h-4 text-primary">
+                                    <span class="ml-2">No</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="pt-4">
+                            <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-medium transition-custom shadow-md hover:shadow-lg">
+                                Submit Survey
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Activities Section -->
+    <section id="activities" class="py-16 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold text-gray-800 mb-4">Environmental Activities</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">Participate in our environmental protection activities and contribute to protecting the environment</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Activity Card 1 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-custom overflow-hidden flex flex-col md:flex-row">
+                    <div class="md:w-1/3">
+                        <img src="https://picsum.photos/id/29/600/800" alt="Tree Planting Activity" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 md:w-2/3 flex flex-col">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-accent/10 text-accent text-sm px-3 py-1 rounded-full">Coming Soon</span>
+                            <span class="ml-auto text-gray-500 text-sm flex items-center">
+                                <i class="fa fa-calendar-o mr-1"></i> June 15, 2023
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Spring Afforestation Campaign</h3>
+                        <p class="text-gray-600 mb-4 flex-grow">
+                            Participate in tree planting activities around the city, improve the regional ecological environment, learn tree conservation knowledge, suitable for families and individuals.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-500 text-sm flex items-center">
+                                <i class="fa fa-map-marker mr-1"></i> City Forest Park
+                            </span>
+                            <a href="#" class="text-primary font-medium hover:underline">
+                                Register Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activity Card 2 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-custom overflow-hidden flex flex-col md:flex-row">
+                    <div class="md:w-1/3">
+                        <img src="https://picsum.photos/id/42/600/800" alt="Environmental Lecture" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 md:w-2/3 flex flex-col">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-accent/10 text-accent text-sm px-3 py-1 rounded-full">Coming Soon</span>
+                            <span class="ml-auto text-gray-500 text-sm flex items-center">
+                                <i class="fa fa-calendar-o mr-1"></i> June 22, 2023
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Environmental Science Lecture</h3>
+                        <p class="text-gray-600 mb-4 flex-grow">
+                            Inviting environmental science experts to give popular science lectures, introducing the latest environmental research results and daily environmental protection tips.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-500 text-sm flex items-center">
+                                <i class="fa fa-map-marker mr-1"></i> City Science and Technology Museum Auditorium
+                            </span>
+                            <a href="#" class="text-primary font-medium hover:underline">
+                                Reserve Seat
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activity Card 3 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-custom overflow-hidden flex flex-col md:flex-row">
+                    <div class="md:w-1/3">
+                        <img src="https://picsum.photos/id/49/600/800" alt="River Cleanup" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 md:w-2/3 flex flex-col">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-gray-100 text-gray-600 text-sm px-3 py-1 rounded-full">Planned</span>
+                            <span class="ml-auto text-gray-500 text-sm flex items-center">
+                                <i class="fa fa-calendar-o mr-1"></i> July 8, 2023
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">River Ecological Protection Action</h3>
+                        <p class="text-gray-600 mb-4 flex-grow">
+                            Organizing volunteers to clean up river garbage, conduct water quality monitoring, promote water resource protection knowledge, and improve river ecological environment.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-500 text-sm flex items-center">
+                                <i class="fa fa-map-marker mr-1"></i> Urban River Bank
+                            </span>
+                            <a href="#" class="text-primary font-medium hover:underline">
+                                Pre-register
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Activity Card 4 -->
+                <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-custom overflow-hidden flex flex-col md:flex-row">
+                    <div class="md:w-1/3">
+                        <img src="https://picsum.photos/id/65/600/800" alt="Workshop" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6 md:w-2/3 flex flex-col">
+                        <div class="flex items-center mb-3">
+                            <span class="bg-gray-100 text-gray-600 text-sm px-3 py-1 rounded-full">Planned</span>
+                            <span class="ml-auto text-gray-500 text-sm flex items-center">
+                                <i class="fa fa-calendar-o mr-1"></i> July 15, 2023
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2">Sustainable Living Workshop</h3>
+                        <p class="text-gray-600 mb-4 flex-grow">
+                            Learn sustainable living skills such as waste sorting, recycling, energy conservation, and make environmental handicrafts.
+                        </p>
+                        <div class="flex items-center justify-between">
+                            <span class="text-gray-500 text-sm flex items-center">
+                                <i class="fa fa-map-marker mr-1"></i> Community Activity Center
+                            </span>
+                            <a href="#" class="text-primary font-medium hover:underline">
+                                Learn More
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription Section -->
+    <section class="py-16 bg-primary/10">
+        <div class="container mx-auto px-4">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-[clamp(1.5rem,3vw,2.25rem)] font-bold text-gray-800 mb-4">Subscribe to Environmental Science News</h2>
+                <p class="text-gray-600 mb-8">Regularly receive the latest research results, activity information and environmental knowledge</p>
+                
+                <form class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+                    <input type="email" placeholder="Enter your email address" class="flex-grow px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary">
+                    <button type="submit" class="bg-primary hover:bg-primary/90 text-white px-6 py-3 rounded-lg font-medium transition-custom shadow-md hover:shadow-lg whitespace-nowrap">
+                        Subscribe Now
+                    </button>
+                </form>
+                <p class="text-gray-500 text-sm mt-4">We respect your privacy and will not share your information with third parties</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fa fa-leaf text-primary text-2xl"></i>
+                        <span class="text-xl font-bold">EnvScience Research</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">Dedicated to environmental science research and popularization, promoting the development of environmental protection.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                            <i class="fa fa-weixin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                            <i class="fa fa-weibo text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-custom">
+                            <i class="fa fa-envelope text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-white transition-custom">Home</a></li>
+                        <li><a href="#research" class="text-gray-400 hover:text-white transition-custom">Research</a></li>
+                        <li><a href="#gallery" class="text-gray-400 hover:text-white transition-custom">Gallery</a></li>
+                        <li><a href="#survey" class="text-gray-400 hover:text-white transition-custom">Survey</a></li>
+                        <li><a href="#activities" class="text-gray-400 hover:text-white transition-custom">Activities</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Research Areas</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">Climate Change</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">Biodiversity</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">Water Conservation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">Soil Remediation</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-custom">Sustainable Development</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold mb-4">Contact Us</h3>
+                    <ul class="space-y-2">
+                        <li class="flex items-start">
+                            <i class="fa fa-map-marker mt-1 mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">Environmental Science Research Institute, 100 Science Road</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">+86-10-12345678</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-3 text-gray-400"></i>
+                            <span class="text-gray-400">contact@envresearch.org</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-10 pt-6 text-center text-gray-500 text-sm">
+                <p>© 2023 Environmental Science Research Platform. All rights reserved | Dedicated to environmental protection and scientific research</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Image Viewer Modal -->
+    <div id="imageViewer" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-4">
+        <button id="closeViewer" class="absolute top-4 right-4 text-white text-3xl hover:text-gray-300 transition-custom">
+            <i class="fa fa-times"></i>
+        </button>
+        <img id="viewerImage" src="" alt="Large image view" class="max-w-full max-h-[90vh] object-contain">
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="fixed bottom-6 right-6 bg-primary hover:bg-primary/90 text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 z-40">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('py-2', 'shadow');
+                navbar.classList.remove('py-3');
+                
+                backToTop.classList.remove('opacity-0', 'invisible');
+                backToTop.classList.add('opacity-100', 'visible');
+            } else {
+                navbar.classList.add('py-3');
+                navbar.classList.remove('py-2', 'shadow');
+                
+                backToTop.classList.add('opacity-0', 'invisible');
+                backToTop.classList.remove('opacity-100', 'visible');
+            }
+        });
+        
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        
+        menuBtn.addEventListener('click', function() {
+            mobileMenu.classList.toggle('hidden');
+            const icon = menuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        });
+        
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // Close mobile menu if open
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    const icon = menuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Back to top functionality
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // Image viewer functionality
+        const galleryItems = document.querySelectorAll('.gallery-item img');
+        const imageViewer = document.getElementById('imageViewer');
+        const viewerImage = document.getElementById('viewerImage');
+        const closeViewer = document.getElementById('closeViewer');
+        const viewGalleryBtn = document.getElementById('viewGalleryBtn');
+        
+        galleryItems.forEach(item => {
+            item.addEventListener('click', function() {
+                viewerImage.src = this.src.replace('/600/600', '/1200/1200');
+                imageViewer.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        viewGalleryBtn.addEventListener('click', function() {
+            if (galleryItems.length > 0) {
+                viewerImage.src = galleryItems[0].src.replace('/600/600', '/1200/1200');
+                imageViewer.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        });
+        
+        closeViewer.addEventListener('click', function() {
+            imageViewer.classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        });
+        
+        imageViewer.addEventListener('click', function(e) {
+            if (e.target === imageViewer) {
+                imageViewer.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Survey form submission
+        const surveyForm = document.getElementById('surveyForm');
+        
+        surveyForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple validation
+            const requiredFields = ['envIssue', 'ecoActions', 'personalImpact', 'joinActivity'];
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                const value = surveyForm[field].value;
+                if (!value) {
+                    isValid = false;
+                }
+            });
+            
+            if (!isValid) {
+                alert('Please complete all required questions before submitting');
+                return;
+            }
+            
+            // Simulate successful submission
+            alert('Thank you for participating in the survey! Your feedback is very important to us.');
+            surveyForm.reset();
+        });
+        
+        // Initialize charts
+        window.addEventListener('load', function() {
+            // Air quality chart
+            const airQualityCtx = document.getElementById('airQualityChart').getContext('2d');
+            new Chart(airQualityCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2013', '2014', '2015', '2016', '2017', '2018', '2019', '2020', '2021', '2022'],
+                    datasets: [{
+                        label: 'PM2.5 Concentration (μg/m³)',
+                        data: [78, 75, 70, 65, 60, 55, 50, 45, 40, 35],
+                        borderColor: '#0EA5E9',
+                        backgroundColor: 'rgba(14, 165, 233, 0.1)',
+                        tension: 0.3,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Concentration (μg/m³)'
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // Biodiversity chart
+            const biodiversityCtx = document.getElementById('biodiversityChart').getContext('2d');
+            new Chart(biodiversityCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Forests', 'Wetlands', 'Grasslands', 'Rivers', 'Cities', 'Farmlands'],
+                    datasets: [{
+                        label: 'Biodiversity Index',
+                        data: [85, 90, 75, 80, 45, 60],
+                        backgroundColor: [
+                            'rgba(77, 124, 15, 0.7)',
+                            'rgba(14, 165, 233, 0.7)',
+                            'rgba(245, 158, 11, 0.7)',
+                            'rgba(59, 130, 246, 0.7)',
+                            'rgba(107, 114, 128, 0.7)',
+                            'rgba(16, 185, 129, 0.7)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Index Value (0-100)'
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
